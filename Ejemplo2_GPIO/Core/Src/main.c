@@ -1,11 +1,12 @@
 #include "main.h"
 
 #include "../Drivers/Clock_Config.h"
-
+#include "../Drivers/GPIO.h"
 
 int main(int argc, char **argv) {
 
 	Init_Clock_HSI();
+	/*
 	//GPIOAEN set register
 	RCC->AHB1ENR  |= (1<<0);
 	//GPIOcEN set register
@@ -31,6 +32,9 @@ int main(int argc, char **argv) {
 
 	//MODO NO PU NO PD [0 0]
 	GPIOC->PUPDR &= ~((1<<27) |(1<<26));
+*/
+	GpioInit(PORT_A, 5, OUTPUT, NPUNPD);
+	GpioInit(PORT_C, 13, INPUT, NPUNPD);
 
 	for (;;) {
 /*
@@ -42,13 +46,21 @@ int main(int argc, char **argv) {
 	/*	GPIOA->ODR ^= (1<<5);
 		__NOP();
 	}*/
-
+/*
 		if (!(GPIOC->IDR & (1<<13))) {
 			GPIOA->ODR |= (1<<5);
 		}else{
 
 			GPIOA->ODR &= ~(1<<5);
 		}
+*/
+		if (!(GpioRead(PORT_C, 13))) {
+			GpioWrite(PORT_A, 5, true);
+		}else{
+
+			GpioWrite(PORT_A, 5, false);
+		}
+
 
 	}
 }
